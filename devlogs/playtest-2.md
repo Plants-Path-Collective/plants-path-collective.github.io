@@ -88,7 +88,7 @@ Si participaron en el playtest anterior, nos interesa especialmente saber si est
 Participar es muy sencillo:
 
 1. **Únete al servidor de Discord**: [Pincha aquí](https://discord.gg/RtAA9XE3H)
-2. **Descarga la build** (disponible para Windows y Linux): [Descargar Playtest 2](https://uandresbelloedu-my.sharepoint.com/:u:/g/personal/m_herreravsquez_uandresbello_edu/IQBzbak0PDm4TI2V7SeDkQDXAWsreipsiNKFsqTdWZ20lG8?e=3IsKFp)
+2. **Descarga la build** (disponible para Windows y Linux): [Descargar Playtest 2](https://uandresbelloedu-my.sharepoint.com/:f:/g/personal/m_herreravsquez_uandresbello_edu/IgBPxt7eGt30SJP7n6KxwSTPAVueB0lD1VJ8gxC12K_l30c?e=jwIAKD)
 3. **Juega** todo lo que quieras. Con unos 15 minutos ya podemos sacar información valiosa, pero si te quedas más tiempo, ¡mejor!
 4. **Responde el formulario**: [Ir al formulario](https://forms.gle/PWGiNNEJEG9Sjckx6). Toma entre 10 y 15 minutos.
 5. Si te gustó, **¡compártelo con más amigos!** ¡De verdad lo agradeceríamos mucho!
