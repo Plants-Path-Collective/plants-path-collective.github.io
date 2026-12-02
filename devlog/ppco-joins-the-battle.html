@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="../css/styles.css"/>
+  <link rel="stylesheet" href="../css/devlog-toc.css"/>
 
   <meta property="og:type" content="article">
   <meta property="og:title" content="Devlog 0 - ¡Plants Path Collective entra al combate! — Plants Path Collective">
@@ -71,7 +72,7 @@
                   </figure>
 
             <div class="devlog-text-panel glass-panel">
-                <h2>Los Hunters están de vuelta!</h2>
+                <h2 id="los-hunters-estan-de-vuelta">Los Hunters están de vuelta!</h2>
 
 <p>Tal como lo dice el título, estamos trabajando en una nueva entrega para la saga Hunters!</p>
 
@@ -91,7 +92,7 @@
 
 <hr>
 
-<h2>Hunters: Fractura del Tiempo</h2>
+<h2 id="hunters-fractura-del-tiempo">Hunters: Fractura del Tiempo</h2>
 
 <p>Esta vez quisimos hacer algo un poco diferente.</p>
 
@@ -121,7 +122,7 @@
 
 <hr>
 
-<h2>Conoce a los Plantíferos!</h2>
+<h2 id="conoce-a-los-plantiferos">Conoce a los Plantíferos!</h2>
 
 <p>El proyecto acaba de salir de la fase de preproducción y actualmente está siendo desarrollado por un grupo de cuatro diseñadores, programadores y artistas.</p>
 
@@ -162,7 +163,19 @@
 
 </main>
 
+
+    <nav class="devlog-toc" aria-label="Índice del devlog">
+      <button type="button" class="devlog-toc-handle" aria-expanded="false" aria-controls="devlog-toc-panel" aria-label="Mostrar índice">
+        <i class="fas fa-list-ul"></i>
+      </button>
+      <div class="devlog-toc-panel glass-panel" id="devlog-toc-panel">
+        <div class="devlog-toc-title">Índice</div>
+        <ul class="devlog-toc-list"><li><a href="#los-hunters-estan-de-vuelta" data-level="1">Los Hunters están de vuelta!</a></li><li><a href="#hunters-fractura-del-tiempo" data-level="1">Hunters: Fractura del Tiempo</a></li><li><a href="#conoce-a-los-plantiferos" data-level="1">Conoce a los Plantíferos!</a></li></ul>
+      </div>
+    </nav>
+
 <script src="../scripts/devlog-audio.js" defer></script>
+<script src="../scripts/devlog-toc.js" defer></script>
 
 </body>
 

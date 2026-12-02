@@ -1,0 +1,173 @@
+/* ============================================================
+   Devlog — índice lateral (table of contents)
+   Aparece al acercar el cursor al borde derecho de la pantalla.
+   En pantallas táctiles se abre con el botón (handle).
+   ============================================================ */
+
+/* Los títulos del devlog son destinos de ancla: dejan aire arriba al hacer scroll */
+.devlog-text-panel :is(h1, h2, h3, h4) {
+    scroll-margin-top: 2rem;
+}
+
+.devlog-toc {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 0;                 /* el contenedor no ocupa espacio ni bloquea clics */
+    z-index: 900;
+    pointer-events: none;
+}
+
+/* ---- Zona sensible: franja invisible pegada al borde derecho ---- */
+@media (hover: hover) and (pointer: fine) {
+    .devlog-toc::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 28px;
+        pointer-events: auto;
+    }
+}
+
+/* ---- Pestaña visible (pista de que existe el índice) ---- */
+.devlog-toc-handle {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+    pointer-events: auto;
+    color: rgb(var(--white-rgb));
+    font-size: 0.9rem;
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    border: 1px solid var(--glass-border);
+    border-right: 0;
+    border-radius: 14px 0 0 14px;
+    box-shadow: var(--glass-shadow), var(--glass-highlight);
+    opacity: 0.75;
+    transition: opacity var(--transition), transform var(--transition);
+}
+
+.devlog-toc:hover .devlog-toc-handle,
+.devlog-toc:focus-within .devlog-toc-handle,
+.devlog-toc.open .devlog-toc-handle {
+    opacity: 0;
+    transform: translate(100%, -50%);
+}
+
+/* ---- Panel ---- */
+.devlog-toc-panel {
+    position: absolute;
+    top: 50%;
+    right: 1rem;
+    width: 300px;
+    max-width: calc(100vw - 2rem);
+    max-height: 72vh;
+    overflow-y: auto;
+    padding: 1.25rem 1.25rem 1.25rem 1.1rem;
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    transform: translate(calc(100% + 1.5rem), -50%);
+    transition:
+        transform 0.3s ease,
+        opacity 0.3s ease,
+        visibility 0s linear 0.3s; /* se oculta del todo al terminar de cerrar */
+}
+
+.devlog-toc:hover .devlog-toc-panel,
+.devlog-toc:focus-within .devlog-toc-panel,
+.devlog-toc.open .devlog-toc-panel {
+    pointer-events: auto;
+    visibility: visible;
+    opacity: 1;
+    transform: translate(0, -50%);
+    transition-delay: 0s;
+}
+
+.devlog-toc-title {
+    margin-bottom: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(var(--white-rgb), 0.7);
+}
+
+/* ---- Lista en cascada ---- */
+.devlog-toc-list,
+.devlog-toc-list ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.devlog-toc-list ul {
+    margin-left: 0.55rem;
+    padding-left: 0.8rem;
+    border-left: 1px solid rgba(var(--white-rgb), 0.3);
+}
+
+.devlog-toc-list li {
+    margin: 0;
+}
+
+.devlog-toc-list a {
+    display: block;
+    padding: 0.28rem 0.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    line-height: 1.35;
+    color: rgba(var(--white-rgb), 0.85);
+    transition: background var(--transition), color var(--transition);
+}
+
+.devlog-toc-list a[data-level="1"] {
+    font-weight: 600;
+    color: rgb(var(--white-rgb));
+}
+
+.devlog-toc-list a[data-level="3"],
+.devlog-toc-list a[data-level="4"] {
+    font-size: 0.82rem;
+    opacity: 0.9;
+}
+
+.devlog-toc-list a:hover,
+.devlog-toc-list a:focus-visible {
+    background: rgba(var(--white-rgb), 0.2);
+    outline: none;
+}
+
+.devlog-toc-list a.active {
+    color: var(--accent);
+    background: rgba(var(--white-rgb), 0.15);
+}
+
+.devlog-toc-panel::-webkit-scrollbar {
+    width: 6px;
+}
+
+.devlog-toc-panel::-webkit-scrollbar-thumb {
+    background: rgba(var(--white-rgb), 0.35);
+    border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .devlog-toc-panel,
+    .devlog-toc-handle {
+        transition: none;
+    }
+}

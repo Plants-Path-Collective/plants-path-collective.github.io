@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="../css/styles.css"/>
+  <link rel="stylesheet" href="../css/devlog-toc.css"/>
 
   <meta property="og:type" content="article">
   <meta property="og:title" content="Devlog 4 - ¡Abrimos el Playtest 2! — Plants Path Collective">
@@ -70,7 +71,7 @@
 
 <hr>
 
-<h2>¿Qué podrán probar?</h2>
+<h2 id="que-podran-probar">¿Qué podrán probar?</h2>
 
 <p>A diferencia de nuestro primer playtest, que se centró casi por completo en el combate, esta versión reúne gran parte de los sistemas que hemos ido mostrando en los devlogs anteriores.</p>
             </div>
@@ -81,7 +82,7 @@
                   </figure>
 
             <div class="devlog-text-panel glass-panel">
-                <h3>La misión &quot;Paquete Perdido&quot;</h3>
+                <h3 id="la-mision-paquete-perdido">La misión &quot;Paquete Perdido&quot;</h3>
 
 <p>La demo gira en torno a una misión llamada <strong>Paquete Perdido</strong>. Queremos ver si el objetivo se entiende, si siempre saben qué hacer a continuación y si la duración de la misión se siente bien, ni muy corta ni demasiado larga.</p>
 
@@ -94,13 +95,13 @@
                   </figure>
 
             <div class="devlog-text-panel glass-panel">
-                <h3>El reloj y las fases del día</h3>
+                <h3 id="el-reloj-y-las-fases-del-dia">El reloj y las fases del día</h3>
 
 <p>El tiempo en La Merna ya no es solo un adorno. El reloj controla qué acciones pueden realizar: cuándo se pueden tomar o entregar misiones, cuándo se puede entrar a las Alcantarillas y cuándo se reponen las tiendas.</p>
 
 <p>Nos interesa mucho saber si este sistema se entiende bien, si el juego les explica correctamente por qué no pueden hacer algo en cierto momento, y si les resulta interesante o simplemente molesto.</p>
 
-<h3>El Beeper y la party</h3>
+<h3 id="el-beeper-y-la-party">El Beeper y la party</h3>
 
 <p>Desde el <strong>Beeper</strong>, una especie de menú de pausa, podrán reorganizar las posiciones de combate y cambiar a los Hunters activos por los de la banca. Queremos saber qué opinan de su disposición y qué tan intuitivo les resultó.</p>
             </div>
@@ -116,7 +117,7 @@
                   </figure>
 
             <div class="devlog-text-panel glass-panel">
-                <h3>Los Hunters</h3>
+                <h3 id="los-hunters">Los Hunters</h3>
 
 <p>En esta demo podrán jugar con cuatro Hunters: <strong>Iter, Renjiro, Elowen y Fasila</strong>. Cada uno tiene su propio estilo de combate y, como vimos en el devlog anterior, su propia identidad sonora. Nos gustaría saber cuál fue su favorito, y si sintieron que alguno estaba demasiado fuerte o demasiado débil.</p>
             </div>
@@ -127,7 +128,7 @@
                   </figure>
 
             <div class="devlog-text-panel glass-panel">
-                <h2>Alcantarillas, cofres y objetos</h2>
+                <h2 id="alcantarillas-cofres-y-objetos">Alcantarillas, cofres y objetos</h2>
 
 <p>Bajo el mercado se encuentran las <strong>Alcantarillas</strong>, nuestra mazmorra. En este playtest podrán explorar un piso con salas, cofres y comerciantes. Queremos saber si lograron orientarse con facilidad, si entendieron cómo está armado el piso y si les dieron ganas de volver a recorrerlo para buscar lo que se les pasó por alto.</p>
             </div>
@@ -159,7 +160,7 @@
                   </figure>
 
             <div class="devlog-text-panel glass-panel">
-                <h2>Combate y nueva interfaz</h2>
+                <h2 id="combate-y-nueva-interfaz">Combate y nueva interfaz</h2>
 
 <p>El combate también recibió varios cambios desde el último playtest: nuevos botones, iconos para los estados alterados, un indicador para la técnica definitiva y paneles con el coste y la descripción de cada técnica.</p>
 
@@ -177,7 +178,7 @@
                   </figure>
 
             <div class="devlog-text-panel glass-panel">
-                <h2>¿Cómo participar?</h2>
+                <h2 id="como-participar">¿Cómo participar?</h2>
 
 <p>Participar es muy sencillo:</p>
 
@@ -201,7 +202,7 @@
 
 <hr>
 
-<h2>¿Qué viene después?</h2>
+<h2 id="que-viene-despues">¿Qué viene después?</h2>
 
 <p>Con los resultados de este playtest vamos a revisar qué se entendió, qué no y qué sistemas necesitan más trabajo, y a partir de eso planificar los próximos pasos hacia la demo, que se lanzará a principios de enero del próximo año, sin olvidar el último playtest, a finales de diciembre de este año. Cuando tengamos novedades, las compartiremos en un próximo devlog.</p>
 
@@ -214,7 +215,19 @@
 
 </main>
 
+
+    <nav class="devlog-toc" aria-label="Índice del devlog">
+      <button type="button" class="devlog-toc-handle" aria-expanded="false" aria-controls="devlog-toc-panel" aria-label="Mostrar índice">
+        <i class="fas fa-list-ul"></i>
+      </button>
+      <div class="devlog-toc-panel glass-panel" id="devlog-toc-panel">
+        <div class="devlog-toc-title">Índice</div>
+        <ul class="devlog-toc-list"><li><a href="#que-podran-probar" data-level="1">¿Qué podrán probar?</a><ul><li><a href="#la-mision-paquete-perdido" data-level="2">La misión &quot;Paquete Perdido&quot;</a></li><li><a href="#el-reloj-y-las-fases-del-dia" data-level="2">El reloj y las fases del día</a></li><li><a href="#el-beeper-y-la-party" data-level="2">El Beeper y la party</a></li><li><a href="#los-hunters" data-level="2">Los Hunters</a></li></ul></li><li><a href="#alcantarillas-cofres-y-objetos" data-level="1">Alcantarillas, cofres y objetos</a></li><li><a href="#combate-y-nueva-interfaz" data-level="1">Combate y nueva interfaz</a></li><li><a href="#como-participar" data-level="1">¿Cómo participar?</a></li><li><a href="#que-viene-despues" data-level="1">¿Qué viene después?</a></li></ul>
+      </div>
+    </nav>
+
 <script src="../scripts/devlog-audio.js" defer></script>
+<script src="../scripts/devlog-toc.js" defer></script>
 
 </body>
 

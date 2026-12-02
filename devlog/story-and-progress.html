@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="../css/styles.css"/>
+  <link rel="stylesheet" href="../css/devlog-toc.css"/>
 
   <meta property="og:type" content="article">
   <meta property="og:title" content="Devlog 1 - Una pincelada de Historia, y otra de Progreso — Plants Path Collective">
@@ -87,7 +88,7 @@
 
 <hr>
 
-<h2>¿Cómo funciona el progreso?</h2>
+<h2 id="como-funciona-el-progreso">¿Cómo funciona el progreso?</h2>
 
 <p>Tomando de referencia juegos como Risk of Rain y THe Binding of Isaac, en Hunters Fracture decidimos que el sistema de progresión, no estuviese basado en niveles como otros JRPGs, es por ello que mirando hacia al lado encontramos a los Roguelites como RoR u Isaac, juegos en los que el jugador juega partidas y obtiene items para potenciar a su personaje, sin embargo, perdiendo practicamente todo al perecer, pero pudiendo desbloquear ciertos personajes, skins o similares tras cada partida en base a ciertos logros conseguidos.</p>
 
@@ -137,7 +138,7 @@
 </div>
 <hr>
 
-<h2>Pero, ¿De qué va Hunters Fracture?</h2>
+<h2 id="pero-de-que-va-hunters-fracture">Pero, ¿De qué va Hunters Fracture?</h2>
 
 <p>Originalmente se tenía pensado que las diferentes facciones de ese entonces (Ocultistas, Mafiosos, Corpos, y Cyborgs), tras la derrota de la Afligida, se peleasen entre sí, con el fin de obtener el poder de la Fractura, ante esto, la asociación ordena al grupo enviado, a defender la Fractura y mantener el balance en la dimensión, mientras que ellos envían refuerzos cada cierto tiempo; la idea principal de esta trama, era tener un final abierto, con posibilidad de traer actualizaciones u DLCs al juego base, con el fin de monatr un endgame y tener una mayor rejugabilidad.</p>
 
@@ -145,7 +146,7 @@
 
 <hr>
 
-<h2>¿Qué hay de las facciones?</h2>
+<h2 id="que-hay-de-las-facciones">¿Qué hay de las facciones?</h2>
 
 <p>Como comentamos anteriormente, los objetos únicos se podrían obtener de ciertas misiones correspondientes a las entregadas por facciones, estas serían diferentes interpretaciones de cómo podría ser Chile, si es que hubiese cambiado algo en su historia, esto desde un punto de vista ficticio y fantastico, obviamente. </p>
 
@@ -153,7 +154,7 @@
 
 <hr>
 
-<h3>La Republica Unificada Chilena</h3>
+<h3 id="la-republica-unificada-chilena">La Republica Unificada Chilena</h3>
 
 <p>“El golpe de estado ha fallado” es la declaración de triunfo del ex-presidente Salvador Allende tras el fallido golpe de estado de parte del ejército Chileno el 11 de septiembre de 1973. Chile trás el fallido golpe de estado cambió radicalmente de posición en el mundo, el aparentemente amigable EEUU se había opuesto a la república socialista de Chile y buscó sabotear no solo su economía si no su gobierno en varias oportunidades, exagerando los preexistentes problemas económicos al llegar a fines de los años 70.</p>
 
@@ -169,7 +170,7 @@
 
 <p>Por otro lado, tenemos a...</p>
 
-<h3>La Santa Franja</h3>
+<h3 id="la-santa-franja">La Santa Franja</h3>
 
 <p>En cuanto a la segunda facción, esta tendría un desvío en su pasado y se enfocaría en la época de la Independencia de Chile. Queríamos retratar su conexión con la Iglesia, el fanatismo religioso y otros elementos relacionados con este contexto. Una de las ideas que surgió durante el desarrollo fue tomar como referencia la fuerte devoción religiosa presente durante la Independencia y, particularmente, la relación de los patriotas con una figura sagrada asociada a la identidad nacional.</p>
 
@@ -187,7 +188,7 @@
 
 <hr>
 
-<h2>Qué viene después?</h2>
+<h2 id="que-viene-despues">Qué viene después?</h2>
 
 <p>Con esto estamos encaminándonos a la producción como tal. Todavía quedan muchas cosas por definir y varios de estos elementos continuarán evolucionando a medida que avancemos con el prototipo, pero poco a poco estamos comenzando a darle una forma más concreta a la primera demo/alpha que queremos tener para fines de Septiembre.</p>
 
@@ -202,7 +203,19 @@
 
 </main>
 
+
+    <nav class="devlog-toc" aria-label="Índice del devlog">
+      <button type="button" class="devlog-toc-handle" aria-expanded="false" aria-controls="devlog-toc-panel" aria-label="Mostrar índice">
+        <i class="fas fa-list-ul"></i>
+      </button>
+      <div class="devlog-toc-panel glass-panel" id="devlog-toc-panel">
+        <div class="devlog-toc-title">Índice</div>
+        <ul class="devlog-toc-list"><li><a href="#como-funciona-el-progreso" data-level="1">¿Cómo funciona el progreso?</a></li><li><a href="#pero-de-que-va-hunters-fracture" data-level="1">Pero, ¿De qué va Hunters Fracture?</a></li><li><a href="#que-hay-de-las-facciones" data-level="1">¿Qué hay de las facciones?</a><ul><li><a href="#la-republica-unificada-chilena" data-level="2">La Republica Unificada Chilena</a></li><li><a href="#la-santa-franja" data-level="2">La Santa Franja</a></li></ul></li><li><a href="#que-viene-despues" data-level="1">Qué viene después?</a></li></ul>
+      </div>
+    </nav>
+
 <script src="../scripts/devlog-audio.js" defer></script>
+<script src="../scripts/devlog-toc.js" defer></script>
 
 </body>
 

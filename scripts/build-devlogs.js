@@ -96,6 +96,98 @@ const isSoloImageToken = (token) =>
     token.tokens.length === 1 &&
     token.tokens[0].type === "image";
 
+/**
+ * ============================================================
+ * Table of contents (índice lateral)
+ * ============================================================
+ * A custom `heading` renderer gives every markdown heading a stable,
+ * unique id and records it, so the build can generate the sidebar
+ * index (see renderToc) without any client-side parsing.
+ */
+const TOC_MAX_DEPTH = 4;   // h1..h4 aparecen en el índice
+const TOC_MIN_ENTRIES = 2; // con menos títulos no se muestra índice
+
+let headingState = { list: [], used: new Map() };
+
+function resetHeadings() {
+    headingState = { list: [], used: new Map() };
+}
+
+function slugifyHeading(text) {
+    const base =
+        text
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "") // quita tildes: "Introducción" -> "introduccion"
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-+|-+$/g, "") || "seccion";
+
+    const count = headingState.used.get(base) ?? 0;
+    headingState.used.set(base, count + 1);
+    return count ? `${base}-${count}` : base;
+}
+
+marked.use({
+    renderer: {
+        heading(token) {
+            const inner = this.parser.parseInline(token.tokens);
+            const id = slugifyHeading(stripMarkdown(token.text));
+
+            if (token.depth <= TOC_MAX_DEPTH) {
+                headingState.list.push({
+                    id,
+                    depth: token.depth,
+                    text: escapeAttr(stripMarkdown(token.text)),
+                });
+            }
+
+            return `<h${token.depth} id="${id}">${inner}</h${token.depth}>\n`;
+        },
+    },
+});
+
+/**
+ * Builds the nested (cascading) <ul> from the flat heading list.
+ * Levels are relative to the shallowest heading, and a jump
+ * (h2 -> h4) is clamped to one level so the nesting stays valid.
+ */
+function renderToc(headings) {
+    if (headings.length < TOC_MIN_ENTRIES) return "";
+
+    const base = Math.min(...headings.map((h) => h.depth));
+    let current = 1;
+    let list = '<ul class="devlog-toc-list">';
+
+    headings.forEach((h, i) => {
+        const level = i === 0 ? 1 : Math.min(Math.max(h.depth - base + 1, 1), current + 1);
+
+        if (i > 0) {
+            if (level > current) {
+                list += "<ul>";
+            } else {
+                list += "</li>";
+                for (; current > level; current--) list += "</ul></li>";
+            }
+        }
+
+        current = level;
+        list += `<li><a href="#${h.id}" data-level="${level}">${h.text}</a>`;
+    });
+
+    list += "</li>" + "</ul></li>".repeat(current - 1) + "</ul>";
+
+    return `
+    <nav class="devlog-toc" aria-label="Índice del devlog">
+      <button type="button" class="devlog-toc-handle" aria-expanded="false" aria-controls="devlog-toc-panel" aria-label="Mostrar índice">
+        <i class="fas fa-list-ul"></i>
+      </button>
+      <div class="devlog-toc-panel glass-panel" id="devlog-toc-panel">
+        <div class="devlog-toc-title">Índice</div>
+        ${list}
+      </div>
+    </nav>`;
+}
+
 function getExcerpt(frontmatter, content) {
     if (frontmatter.excerpt) return frontmatter.excerpt;
 
@@ -286,30 +378,39 @@ function buildDevlog(filename, template) {
         : `${SITE_URL}/assets/misc/main-page.webp`;
     const ogUrl = `${SITE_URL}/devlog/${slug}.html`;
     
-    const html = template
-        .replaceAll("{{TITLE}}", frontmatter.title || "Untitled devlog")
-        .replaceAll("{{TAGS}}", renderTags(tags))
-        .replaceAll("{{AUTHORS}}", renderAuthors(authors))
-        .replaceAll("{{AUTHOR_CARD_MODIFIER}}", authors.length > 1 ? "multi-author" : "")
-        .replaceAll("{{PUBLISH_DATE}}", isoPublishDate ? formatDate(isoPublishDate) : "")
-        .replaceAll(
-            "{{RECORD_DATE}}",
-            isoRecordDate ? `<div class="devlog-date-recorded">Redactado el ${formatRecordedDate(isoRecordDate)}</div>` : ""
-        )
-        .replaceAll(
-            "{{BACKGROUND_IMAGE_CSS}}",
-            frontmatter.background ? `url('${frontmatter.background}')` : "none"
-        )
-        .replaceAll("{{BACK_HREF}}", "../index.html#news")
-        .replaceAll("{{CONTENT}}", renderContent(content))
+    // Se renderiza UNA sola vez: el renderer de títulos recoge los headings
+    // en orden y de ahí sale el índice lateral.
+    resetHeadings();
+    const contentHtml = renderContent(content);
+    const tocHtml = renderToc(headingState.list);
 
-        .replaceAll("{{TITLE}}", frontmatter.title || "Untitled devlog")
-        
-        .replaceAll("{{OG_DESCRIPTION}}", excerpt || "Un nuevo devlog de Plants Path Collective.")
-        .replaceAll("{{OG_IMAGE}}", escapeAttr(ogImage))
-        .replaceAll("{{OG_URL}}", ogUrl)
-        .replaceAll("{{CONTENT}}", renderContent(content));
-        
+    // Valores a inyectar. CONTENT va último a propósito: así un "{{TITLE}}"
+    // escrito dentro del markdown no se reemplaza. Se usa una función como
+    // reemplazo porque con un string, patrones como "$&" o "$'" del contenido
+    // se interpretan como comodines de replace().
+    const values = {
+        TITLE: frontmatter.title || "Untitled devlog",
+        TAGS: renderTags(tags),
+        AUTHORS: renderAuthors(authors),
+        AUTHOR_CARD_MODIFIER: authors.length > 1 ? "multi-author" : "",
+        PUBLISH_DATE: isoPublishDate ? formatDate(isoPublishDate) : "",
+        RECORD_DATE: isoRecordDate
+            ? `<div class="devlog-date-recorded">Redactado el ${formatRecordedDate(isoRecordDate)}</div>`
+            : "",
+        BACKGROUND_IMAGE_CSS: frontmatter.background ? `url('${frontmatter.background}')` : "none",
+        BACK_HREF: "../index.html#news",
+        OG_DESCRIPTION: excerpt || "Un nuevo devlog de Plants Path Collective.",
+        OG_IMAGE: escapeAttr(ogImage),
+        OG_URL: ogUrl,
+        TOC: tocHtml,
+        CONTENT: contentHtml,
+    };
+
+    const html = Object.entries(values).reduce(
+        (out, [key, value]) => out.replaceAll(`{{${key}}}`, () => value),
+        template
+    );
+
     fs.mkdirSync(DEVLOG_OUT_DIR, { recursive: true });
     fs.writeFileSync(path.join(DEVLOG_OUT_DIR, `${slug}.html`), html, "utf8");
 

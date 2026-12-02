@@ -1,6 +1,10 @@
 /* ============================================================
    Hunters: Fractura del Tiempo
    ============================================================ */
+.hunters-page {
+    --panel-width: 1100px;
+}
+
 .hunters-page .nav {
     justify-content: space-between;
 }
@@ -53,7 +57,16 @@
 
 .hunters-news {
     margin-top: 0;
+    height: auto;
+    padding: 0 2rem 100px;
     background: #111318;
+}
+
+.hunters-news .news-content {
+    height: auto;
+    width: 100%;
+    max-width: var(--panel-width);
+    padding: 0;
 }
 
 .hunters-news::before {
@@ -62,6 +75,97 @@
 
 .hunters-news .devlog-entry .devlog-tag {
     display: none;
+}
+
+.hunters-news .news-panel.primary {
+    gap: 1rem;
+}
+
+.hunters-news .news-title {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    padding-bottom: 0.75rem;
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    border-bottom: 1px solid var(--border-secondary);
+}
+
+.hunters-news .devlog-list {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+}
+
+/* ---- Download Section ---- */
+.hunters-download {
+    background: #111318;
+    padding: 140px 2rem 60px;
+    display: flex;
+    justify-content: center;
+}
+
+.download-card {
+    width: 100%;
+    max-width: var(--panel-width);
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.download-info h2 {
+    margin: 0.5rem 0;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.download-info p {
+    margin: 0 0 0.75rem;
+    opacity: 0.9;
+}
+
+.download-badge {
+    display: inline-block;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-dark);
+    background: var(--accent);
+}
+
+.download-meta {
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+.download-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+.download-actions .store-btn {
+    width: 100%;
+    justify-content: flex-start;
+}
+
+@media (max-width: 768px) {
+    .hunters-download {
+        padding: 100px 1rem 40px;
+    }
+
+    .download-card {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1.5rem;
+    }
 }
 
 @media (max-width: 768px) {
@@ -73,6 +177,10 @@
     .project-nav-link img {
         height: 26px;
         max-width: 34vw;
+    }
+
+    .hunters-news {
+        padding: 0 1rem 60px;
     }
 
     .hunters-news .news-content {
