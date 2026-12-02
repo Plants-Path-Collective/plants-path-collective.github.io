@@ -1,5 +1,17 @@
 [
   {
+    "slug": "playtest-2",
+    "title": "Devlog 4 - ¡Abrimos el Playtest 2!",
+    "tags": [
+      "Hunters: Fractura del Tiempo"
+    ],
+    "publish_date": "2026-12-02",
+    "record_date": "2026-12-01",
+    "excerpt": "Ya puedes probar la demo de Hunters: Fractura del Tiempo y ayudarnos a mejorarla.",
+    "link": "devlog/playtest-2.html",
+    "social_image": "https://plants-path-collective.github.io/assets/devlogs/hunters-fracture/playtest-2/devlog4_thumbnail.webp"
+  },
+  {
     "slug": "sound-and-identities",
     "title": "Devlog 3 - Ecos de la DevRoom",
     "tags": [

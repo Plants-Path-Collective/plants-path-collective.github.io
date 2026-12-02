@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Devlog 4 - ¡Abrimos el Playtest 2! — Plants Path Collective</title>
+  <meta name="description" content="Plants Path Collective es un estudio indie chileno que crea juegos con mundos y personajes inolvidables. Seguí el desarrollo en nuestros devlogs.">
+  <link rel="icon" type="image/png" href="https://i.imgur.com/hh2OL2D.png">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="../css/styles.css"/>
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Devlog 4 - ¡Abrimos el Playtest 2! — Plants Path Collective">
+  <meta property="og:description" content="Ya puedes probar la demo de Hunters: Fractura del Tiempo y ayudarnos a mejorarla.">
+  <meta property="og:image" content="https://plants-path-collective.github.io/assets/devlogs/hunters-fracture/playtest-2/devlog4_thumbnail.webp">
+  <meta property="og:url" content="https://plants-path-collective.github.io/devlog/playtest-2.html">
+  <meta property="og:site_name" content="Plants Path Collective">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Devlog 4 - ¡Abrimos el Playtest 2! — Plants Path Collective">
+  <meta name="twitter:description" content="Ya puedes probar la demo de Hunters: Fractura del Tiempo y ayudarnos a mejorarla.">
+  <meta name="twitter:image" content="https://plants-path-collective.github.io/assets/devlogs/hunters-fracture/playtest-2/devlog4_thumbnail.webp">
+  
+</head>
+
+<body class="devlog-page" style="--page-bg-image: url('../assets/misc/backgrounds/generic-background1.webp');">
+
+<main class="devlog-layout">
+
+  <aside class="devlog-sidebar">
+    <div class="devlog-author-card glass-panel ">
+      
+        <div class="devlog-author-top">
+          <img class="devlog-author-avatar" src="../assets/misc/avatars/marchel.gif" alt="Marchel">
+          <div>
+            <div class="devlog-author-name">Marchel</div>
+            <div class="devlog-author-role">Programador Principal</div>
+          </div>
+        </div>
+      <hr class="devlog-author-divider">
+      <div class="devlog-date-stack">
+        <div class="devlog-date-recorded">Redactado el 01 de diciembre, 2026</div>
+      </div>
+    </div>
+
+    <a class="devlog-back-btn glass-panel" href="../index.html#news">
+      <i class="fas fa-arrow-left"></i> Regresar
+    </a>
+  </aside>
+
+  <article class="devlog-main">
+
+    <div class="devlog-title-panel glass-panel">
+      <div class="devlog-date-published">Publicado el 02 de diciembre de 2026</div>
+      <h1>Devlog 4 - ¡Abrimos el Playtest 2!</h1>
+      <div class="devlog-tags"><span class="devlog-tag">Hunters: Fractura del Tiempo</span></div>
+    </div>
+
+    
+            <div class="devlog-text-panel glass-panel">
+                <p>Buenas, aquí Marchel.</p>
+
+<p>Después de varias semanas de trabajo, finalmente llegó el momento: <strong>comenzó el segundo playtest de Hunters: Fractura del Tiempo.</strong> Esta vez no se trata solo del combate. Por primera vez pueden probar una parte mucho más completa de lo que hemos estado construyendo: una misión, el sistema de tiempo, las Alcantarillas, tiendas, cofres y mucho más.</p>
+
+<p>En este Devlog les contaremos qué pueden esperar de la demo, qué es lo que más nos interesa que prueben y cómo participar. Como siempre, tengan en cuenta que Hunters todavía está en desarrollo, así que es muy probable que encuentren bugs, cosas a medio terminar o textos que no se entienden del todo. Justamente para eso están los playtests ^^&#39;</p>
+
+<p>¡Esperamos que lo disfruten! o/</p>
+
+<hr>
+
+<h2>¿Qué podrán probar?</h2>
+
+<p>A diferencia de nuestro primer playtest, que se centró casi por completo en el combate, esta versión reúne gran parte de los sistemas que hemos ido mostrando en los devlogs anteriores.</p>
+            </div>
+
+                  <figure class="devlog-figure">
+                    <img src="../assets/devlogs/hunters-fracture/playtest-2/merna.webp" alt="La Merna" loading="lazy">
+                    <figcaption>La Merna — Diciembre, 2026 - Imágenes capturadas en el motor del juego</figcaption>
+                  </figure>
+
+            <div class="devlog-text-panel glass-panel">
+                <h3>La misión &quot;Paquete Perdido&quot;</h3>
+
+<p>La demo gira en torno a una misión llamada <strong>Paquete Perdido</strong>. Queremos ver si el objetivo se entiende, si siempre saben qué hacer a continuación y si la duración de la misión se siente bien, ni muy corta ni demasiado larga.</p>
+
+<p>Durante la misión también podrán probar la nueva interfaz de diálogos.</p>
+            </div>
+
+                  <figure class="devlog-figure">
+                    <img src="../assets/devlogs/hunters-fracture/playtest-2/dialogue.webp" alt="Interfaz de diálogos" loading="lazy">
+                    <figcaption>Interfaz de diálogos — Diciembre, 2026 - Imágenes capturadas en el motor del juego</figcaption>
+                  </figure>
+
+            <div class="devlog-text-panel glass-panel">
+                <h3>El reloj y las fases del día</h3>
+
+<p>El tiempo en La Merna ya no es solo un adorno. El reloj controla qué acciones pueden realizar: cuándo se pueden tomar o entregar misiones, cuándo se puede entrar a las Alcantarillas y cuándo se reponen las tiendas.</p>
+
+<p>Nos interesa mucho saber si este sistema se entiende bien, si el juego les explica correctamente por qué no pueden hacer algo en cierto momento, y si les resulta interesante o simplemente molesto.</p>
+
+<h3>El Beeper y la party</h3>
+
+<p>Desde el <strong>Beeper</strong>, una especie de menú de pausa, podrán reorganizar las posiciones de combate y cambiar a los Hunters activos por los de la banca. Queremos saber qué opinan de su disposición y qué tan intuitivo les resultó.</p>
+            </div>
+
+                  <figure class="devlog-figure">
+                    <img src="../assets/devlogs/hunters-fracture/playtest-2/beeper.webp" alt="Menú del Beeper" loading="lazy">
+                    <figcaption>Menú del Beeper — Diciembre, 2026 - Imágenes capturadas en el motor del juego</figcaption>
+                  </figure>
+
+                  <figure class="devlog-figure">
+                    <img src="../assets/devlogs/hunters-fracture/playtest-2/beeper-party.webp" alt="Party en el Beeper" loading="lazy">
+                    <figcaption>Party en el Beeper — Diciembre, 2026 - Imágenes capturadas en el motor del juego</figcaption>
+                  </figure>
+
+            <div class="devlog-text-panel glass-panel">
+                <h3>Los Hunters</h3>
+
+<p>En esta demo podrán jugar con cuatro Hunters: <strong>Iter, Renjiro, Elowen y Fasila</strong>. Cada uno tiene su propio estilo de combate y, como vimos en el devlog anterior, su propia identidad sonora. Nos gustaría saber cuál fue su favorito, y si sintieron que alguno estaba demasiado fuerte o demasiado débil.</p>
+            </div>
+
+                  <figure class="devlog-figure">
+                    <img src="../assets/devlogs/hunters-fracture/playtest-2/beeper-unitinspection.webp" alt="Inspección de unidad" loading="lazy">
+                    <figcaption>Inspección de unidad — Diciembre, 2026 - Imágenes capturadas en el motor del juego</figcaption>
+                  </figure>
+
+            <div class="devlog-text-panel glass-panel">
+                <h2>Alcantarillas, cofres y objetos</h2>
+
+<p>Bajo el mercado se encuentran las <strong>Alcantarillas</strong>, nuestra mazmorra. En este playtest podrán explorar un piso con salas, cofres y comerciantes. Queremos saber si lograron orientarse con facilidad, si entendieron cómo está armado el piso y si les dieron ganas de volver a recorrerlo para buscar lo que se les pasó por alto.</p>
+            </div>
+
+                  <figure class="devlog-figure">
+                    <img src="../assets/devlogs/hunters-fracture/playtest-2/dungeon-initialroom.webp" alt="Sala inicial de las Alcantarillas" loading="lazy">
+                    <figcaption>Sala inicial de las Alcantarillas — Diciembre, 2026 - Imágenes capturadas en el motor del juego</figcaption>
+                  </figure>
+
+                  <figure class="devlog-figure">
+                    <img src="../assets/devlogs/hunters-fracture/playtest-2/dungeon-roomenemiesandchest.webp" alt="Sala con enemigos y cofre" loading="lazy">
+                    <figcaption>Sala con enemigos y cofre — Diciembre, 2026 - Imágenes capturadas en el motor del juego</figcaption>
+                  </figure>
+
+            <div class="devlog-text-panel glass-panel">
+                <p>También podrán probar el sistema de progresión por objetos que presentamos en el Devlog 1. En Hunters no hay niveles tradicionales: los Hunters se fortalecen con los objetos y consumibles que encuentren en cofres, compren en tiendas u obtengan como recompensa, y son ustedes quienes deciden a cuál de ellos entregarle cada uno.</p>
+
+<p>Queremos saber si las decisiones de a quién darle cada objeto se sienten interesantes, si la interfaz de asignación es clara y si sienten que les falta un sistema de niveles de toda la vida.</p>
+            </div>
+
+                  <figure class="devlog-figure">
+                    <img src="../assets/devlogs/hunters-fracture/playtest-2/shop.webp" alt="Tienda" loading="lazy">
+                    <figcaption>Tienda — Diciembre, 2026 - Imágenes capturadas en el motor del juego</figcaption>
+                  </figure>
+
+                  <figure class="devlog-figure">
+                    <img src="../assets/devlogs/hunters-fracture/playtest-2/beeper-backpack.webp" alt="Mochila en el Beeper" loading="lazy">
+                    <figcaption>Mochila en el Beeper — Diciembre, 2026 - Imágenes capturadas en el motor del juego</figcaption>
+                  </figure>
+
+            <div class="devlog-text-panel glass-panel">
+                <h2>Combate y nueva interfaz</h2>
+
+<p>El combate también recibió varios cambios desde el último playtest: nuevos botones, iconos para los estados alterados, un indicador para la técnica definitiva y paneles con el coste y la descripción de cada técnica.</p>
+
+<p>Si participaron en el playtest anterior, nos interesa especialmente saber si esta nueva interfaz les parece más clara. Y si es su primera vez, ¡también queremos saber qué tan fácil les resultó entender todo!</p>
+            </div>
+
+                  <figure class="devlog-figure">
+                    <img src="../assets/devlogs/hunters-fracture/playtest-2/combat.webp" alt="Pantalla de combate" loading="lazy">
+                    <figcaption>Pantalla de combate — Diciembre, 2026 - Imágenes capturadas en el motor del juego</figcaption>
+                  </figure>
+
+                  <figure class="devlog-figure">
+                    <img src="../assets/devlogs/hunters-fracture/playtest-2/combat-skillsmenu.webp" alt="Menú de técnicas" loading="lazy">
+                    <figcaption>Menú de técnicas — Diciembre, 2026 - Imágenes capturadas en el motor del juego</figcaption>
+                  </figure>
+
+            <div class="devlog-text-panel glass-panel">
+                <h2>¿Cómo participar?</h2>
+
+<p>Participar es muy sencillo:</p>
+
+<ol>
+<li><strong>Únete al servidor de Discord</strong>: <a href="https://discord.gg/RtAA9XE3H">Pincha aquí</a></li>
+<li><strong>Descarga la build</strong> (disponible para Windows y Linux): <a href="https://uandresbelloedu-my.sharepoint.com/:u:/g/personal/m_herreravsquez_uandresbello_edu/IQBzbak0PDm4TI2V7SeDkQDXAWsreipsiNKFsqTdWZ20lG8?e=3IsKFp">Descargar Playtest 2</a></li>
+<li><strong>Juega</strong> todo lo que quieras. Con unos 15 minutos ya podemos sacar información valiosa, pero si te quedas más tiempo, ¡mejor!</li>
+<li><strong>Responde el formulario</strong>: <a href="https://forms.gle/PWGiNNEJEG9Sjckx6">Ir al formulario</a>. Toma entre 10 y 15 minutos.</li>
+<li>Si te gustó, <strong>¡compártelo con más amigos!</strong> ¡De verdad lo agradeceríamos mucho!</li>
+</ol>
+
+<p>Algunas cosas a tener en cuenta:</p>
+
+<ul>
+<li>Puedes jugar con <strong>teclado o con control</strong>, y el juego está disponible en <strong>español e inglés</strong>.</li>
+<li>No hay respuestas correctas ni incorrectas. Si algo te confundió, ¡es información valiosa para nosotros!</li>
+<li>Al responder el formulario, indica el <strong>número de build</strong> que aparece en el ejecutable, así podemos saber qué versión probaste.</li>
+<li>Si encuentras un error, cuéntanos qué estabas haciendo, en qué parte del juego estabas y a qué hora del reloj, nos ayuda muchísimo a encontrarlo.</li>
+<li>Si quieres ayudarnos todavía más, puedes unirte al servidor de Discord y comentarnos tus opiniones directamente: contamos con un apartado dedicado al <a href="https://discord.com/channels/1560750279488446464/1561872542527004733">reporte de bugs y a la discusión</a>.</li>
+</ul>
+
+<hr>
+
+<h2>¿Qué viene después?</h2>
+
+<p>Con los resultados de este playtest vamos a revisar qué se entendió, qué no y qué sistemas necesitan más trabajo, y a partir de eso planificar los próximos pasos hacia la demo, que se lanzará a principios de enero del próximo año, sin olvidar el último playtest, a finales de diciembre de este año. Cuando tengamos novedades, las compartiremos en un próximo devlog.</p>
+
+<p>Por ahora, muchas gracias a todas las personas que se tomen el tiempo de probar el juego y de contarnos su experiencia. De verdad, cada respuesta nos ayuda a hacer de Hunters un mejor juego.</p>
+
+<p>Y si quieres seguir el desarrollo, recuerda visitar nuestras redes sociales para enterarte de las próximas novedades. ¡Nos vemos en el próximo devlog! o/</p>
+            </div>
+
+  </article>
+
+</main>
+
+<script src="../scripts/devlog-audio.js" defer></script>
+
+</body>
+
+</html>
